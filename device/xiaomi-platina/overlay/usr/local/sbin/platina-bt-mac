@@ -1,0 +1,9 @@
+#!/bin/bash
+# A fixed, locally administered address made from this system's machine-id.
+for _ in {1..20}; do [ -d /sys/class/bluetooth/hci0 ] && break; sleep 1; done
+[ -d /sys/class/bluetooth/hci0 ] || exit 0
+if btmgmt --index 0 config 2>/dev/null | grep -q "missing options:.*public-address"; then
+	h=$(sha256sum /etc/machine-id | cut -c1-10)
+	btmgmt --index 0 public-addr "02:${h:0:2}:${h:2:2}:${h:4:2}:${h:6:2}:${h:8:2}"
+fi
+btmgmt --index 0 power on >/dev/null 2>&1 || true

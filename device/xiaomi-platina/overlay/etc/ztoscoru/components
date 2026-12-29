@@ -1,0 +1,17 @@
+# kind|id|argument|title
+module|msm|msm|Display and Adreno 512 GPU
+module|novatek_nvt_ts|novatek-nvt-ts|Touchscreen (NT36672A)
+module|qcom_spmi_haptics|qcom-spmi-haptics|Vibration motor
+module|ath10k_snoc|ath10k-snoc|Wi-Fi (WCN3990)
+module|hci_uart|hci-uart|Bluetooth (WCN3990)
+module|qcom_smgr|qcom-smgr|Sensors
+module|snd_soc_tfa98xx|snd-soc-tfa98xx|Speaker amplifier (TFA9894)
+unit|msm-firmware-loader.service||Qualcomm firmware loader
+unit|rmtfs.service||Qualcomm remote storage (read only)
+unit|diag-router.service||Qualcomm DIAG router
+unit|tqftpserv.service||Qualcomm TFTP service
+unit|pd-mapper.service||Qualcomm PD mapper
+unit|bluetooth.service||Bluetooth
+unit|ztos-iald.service||ztOSIAL hardware layer
+unit|zrnperfd.service||Performance
+session|ztapps||App list

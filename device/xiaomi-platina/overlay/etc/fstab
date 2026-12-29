@@ -1,0 +1,3 @@
+# The root is the whole userdata partition. This line also tells the initramfs
+# of postmarketOS not to look for a separate boot partition.
+LABEL=pmOS_root / ext4 defaults,noatime 0 1

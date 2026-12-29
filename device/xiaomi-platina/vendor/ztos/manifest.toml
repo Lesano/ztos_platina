@@ -1,0 +1,41 @@
+# ztOSIAL manifest: Xiaomi Mi 8 Lite (xiaomi-platina), Snapdragon 660.
+# The names were read on the phone with postmarketOS, same kernel.
+
+[device]
+codename = "xiaomi-platina"
+name = "Xiaomi Mi 8 Lite"
+form_factor = "phone"
+scale = 2.5
+
+[gsi]
+min = "0.2.3"
+
+[ial.Power1]
+backend = "generic"
+battery = "/sys/class/power_supply/qcom-battery"
+charger = "/sys/class/power_supply/pm660-charger"
+# the driver reports + when draining (measured on the Redmi Note 7, same driver)
+current_sign = -1
+current_node = "/sys/class/power_supply/qcom-battery/current_now"
+
+[ial.Perf1]
+backend = "generic"
+gpu_devfreq = "/sys/class/devfreq/5000000.gpu"
+
+[ial.Display1]
+backend = "generic"
+node = "/sys/class/backlight/backlight"
+curve = "linear"
+
+[ial.Haptics1]
+backend = "generic"
+device = "spmi_haptics"
+
+[android]
+# no binder in this kernel: Waydroid stays hidden, ATL runs Android apps
+binder = "none"
+gralloc = "gbm"
+memory_budget_mb = 1024
+
+[boot]
+usb_gadget_udc = "a800000.dwc3"

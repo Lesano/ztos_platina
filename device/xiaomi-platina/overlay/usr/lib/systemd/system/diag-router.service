@@ -1,0 +1,11 @@
+[Unit]
+Description=Qualcomm DIAG router (without it the modem firmware dies after a while)
+After=msm-firmware-loader.service rmtfs.service
+
+[Service]
+ExecStart=/usr/bin/diag-router
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

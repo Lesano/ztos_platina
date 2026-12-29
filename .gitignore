@@ -1,0 +1,6 @@
+ref/
+work/
+out/
+__pycache__/
+*.img
+*.zst

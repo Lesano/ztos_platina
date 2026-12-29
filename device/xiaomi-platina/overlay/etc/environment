@@ -1,0 +1,3 @@
+# Adreno 512: noblit is a Mesa bug (mesa#8442), noubwc because some letters
+# disappeared with UBWC on this phone.
+FD_MESA_DEBUG=noblit,noubwc

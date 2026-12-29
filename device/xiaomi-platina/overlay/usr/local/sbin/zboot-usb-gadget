@@ -1,0 +1,39 @@
+#!/bin/sh
+# USB: NCM network (phone 172.16.42.1, PC 172.16.42.2) and a serial console.
+# Replaces the GSI's one: the initramfs of postmarketOS leaves its own gadget
+# on the only USB controller, so that one has to be released first.
+G=/sys/kernel/config/usb_gadget
+g=$G/zboot
+modprobe libcomposite 2>/dev/null
+mountpoint -q /sys/kernel/config || mount -t configfs none /sys/kernel/config
+udc=
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+	udc=$(ls /sys/class/udc 2>/dev/null | head -n1)
+	[ -n "$udc" ] && break
+	sleep 0.5
+done
+[ -n "$udc" ] || { echo "no UDC" >&2; exit 1; }
+for other in "$G"/*; do
+	[ "$other" != "$g" ] && [ -n "$(cat "$other/UDC" 2>/dev/null)" ] && echo "" > "$other/UDC"
+done
+if [ ! -d "$g" ]; then
+	mkdir -p "$g/strings/0x409" "$g/configs/c.1/strings/0x409" "$g/functions/ncm.usb0" "$g/functions/acm.GS0"
+	echo 0x1d6b > "$g/idVendor"
+	echo 0x0104 > "$g/idProduct"
+	echo "Xiaomi" > "$g/strings/0x409/manufacturer"
+	echo "Mi 8 Lite ztOS" > "$g/strings/0x409/product"
+	echo "platina" > "$g/strings/0x409/serialnumber"
+	echo "ncm+acm" > "$g/configs/c.1/strings/0x409/configuration"
+	echo 02:5a:42:00:00:01 > "$g/functions/ncm.usb0/dev_addr"
+	echo 02:5a:42:00:00:02 > "$g/functions/ncm.usb0/host_addr"
+	ln -s "$g/functions/ncm.usb0" "$g/configs/c.1/"
+	ln -s "$g/functions/acm.GS0" "$g/configs/c.1/"
+fi
+[ "$(cat "$g/UDC")" = "$udc" ] || echo "$udc" > "$g/UDC" || exit 1
+# The name is not always usb0 (the initramfs may still have it)
+for i in /sys/class/net/usb*; do
+	[ "$(cat "$i/address" 2>/dev/null)" = 02:5a:42:00:00:01 ] || continue
+	ip link set "${i##*/}" up
+	ip addr replace 172.16.42.1/24 dev "${i##*/}"
+done
+exit 0
