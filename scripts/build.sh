@@ -65,8 +65,11 @@ if [ "${1:-}" != gsi ]; then
 fi
 
 say "ztOS system (the long part, only the first time)"
-PYTHONPATH=$(ls -d "$PMOS_DIR"/venv/lib/python3*/site-packages) ZTOS_TZ=$(cat /etc/timezone) \
-	python3 "$BASE/scripts/nsrun.py" python3 "$BASE/scripts/gsi.py" "$BASE/ref/ztOS" "$QEMU"
+# Already packed: skip the builder, which would download Arch Linux ARM again
+if ! ls "$BASE"/ref/ztOS/build/ztos/gsi/ztos-gsi-*-aarch64.tar.zst >/dev/null 2>&1; then
+	PYTHONPATH=$(ls -d "$PMOS_DIR"/venv/lib/python3*/site-packages) ZTOS_TZ=$(cat /etc/timezone) \
+		python3 "$BASE/scripts/nsrun.py" python3 "$BASE/scripts/gsi.py" "$BASE/ref/ztOS" "$QEMU"
+fi
 GSI=$(ls "$BASE"/ref/ztOS/build/ztos/gsi/ztos-gsi-*-aarch64.tar.zst | tail -1); export GSI
 [ "${1:-}" != gsi ] || exit 0
 
