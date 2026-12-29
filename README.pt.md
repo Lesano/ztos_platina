@@ -8,12 +8,24 @@ Ficheiros do dispositivo e scripts para correr o [ztOS](https://github.com/Zeron
 
 ## Estado
 
-O ztOS 0.2.3-BETA-1.3 com o kernel 7.2.15 arranca no telemóvel (dezembro de 2026). As funções ainda não foram verificadas uma a uma.
+Testado no telemóvel em dezembro de 2026, com o ztOS 0.2.3-BETA-1.3 e o kernel 7.2.15:
+
+| Função | Estado |
+|---|---|
+| Arranque, ecrã e toque | ✅ |
+| Wi-Fi | ✅ |
+| Som | ✅ |
+| Bateria e percentagem | ✅ |
+| Bluetooth | 🟡 Liga, emparelhamento por testar |
+| Vibração, brilho e sensores | 🟡 Por testar |
+| Chamadas, SMS e dados móveis | 🟡 Por testar |
+| Câmaras | ❌ |
+| Waydroid | ❌ |
+| Suspensão | ❌ Desligada de propósito |
 
 Limites conhecidos:
 - **Waydroid** não funciona: o kernel não tem Binder. O ztOS também tem o ATL para aplicações Android, por testar aqui.
-- **Câmara de trás**: o patch do libcamera do pmos_platina não está incluído.
-- **Suspensão** desligada.
+- **Câmara de trás**: funciona de forma experimental no pmos_platina, mas o patch do libcamera não está incluído aqui.
 - O `rmtfs` só lê as partições do modem (`-r`), para proteger o IMEI e a calibração. Mantém-no assim.
 
 ## Compilar

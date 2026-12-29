@@ -8,12 +8,24 @@ Device layer and build scripts to run [ztOS](https://github.com/Zerone-Laborator
 
 ## Status
 
-ztOS 0.2.3-BETA-1.3 with kernel 7.2.15 boots on the phone (December 2026). The features have not been checked one by one yet.
+Tested on the phone in December 2026, with ztOS 0.2.3-BETA-1.3 and kernel 7.2.15:
+
+| Feature | Status |
+|---|---|
+| Startup, screen and touch | ✅ |
+| Wi-Fi | ✅ |
+| Sound | ✅ |
+| Battery and percentage | ✅ |
+| Bluetooth | 🟡 Turns on, pairing not tested |
+| Vibration, brightness, sensors | 🟡 Not tested |
+| Calls, SMS and mobile data | 🟡 Not tested |
+| Cameras | ❌ |
+| Waydroid | ❌ |
+| Suspend | ❌ Off on purpose |
 
 Known limits:
 - **Waydroid** does not work: the kernel has no Binder. ztOS also has ATL for Android apps, not tested here.
-- **Rear camera**: the libcamera patch of pmos_platina is not included.
-- **Suspend** is off.
+- **Rear camera**: it works experimentally in pmos_platina, but its libcamera patch is not included here.
 - `rmtfs` only reads the modem partitions (`-r`), to protect the IMEI and the calibration. Keep it that way.
 
 ## Build
