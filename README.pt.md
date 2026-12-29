@@ -16,8 +16,10 @@ Testado no telemóvel em dezembro de 2026, com o ztOS 0.2.3-BETA-1.3 e o kernel 
 | Wi-Fi | ✅ |
 | Som | ✅ |
 | Bateria e percentagem | ✅ |
+| Brilho | ✅ |
+| Vibração | ✅ |
 | Bluetooth | 🟡 Liga, emparelhamento por testar |
-| Vibração, brilho e sensores | 🟡 Por testar |
+| Sensores | 🟡 Por testar |
 | Chamadas, SMS e dados móveis | 🟡 Por testar |
 | Câmaras | ❌ |
 | Waydroid | ❌ |

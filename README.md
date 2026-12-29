@@ -16,8 +16,10 @@ Tested on the phone in December 2026, with ztOS 0.2.3-BETA-1.3 and kernel 7.2.15
 | Wi-Fi | ✅ |
 | Sound | ✅ |
 | Battery and percentage | ✅ |
+| Brightness | ✅ |
+| Vibration | ✅ |
 | Bluetooth | 🟡 Turns on, pairing not tested |
-| Vibration, brightness, sensors | 🟡 Not tested |
+| Sensors | 🟡 Not tested |
 | Calls, SMS and mobile data | 🟡 Not tested |
 | Cameras | ❌ |
 | Waydroid | ❌ |
